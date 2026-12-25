@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Porto Industrial 3D - Simulação Procedural</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      overflow: hidden;
+    }
+
+    #canvas-container {
+      width: 100vw;
+      height: 100vh;
+    }
+
+    #ui {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+      min-width: 280px;
+    }
+
+    #ui h1 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #4fc3f7;
+    }
+
+    .control-group {
+      margin-bottom: 15px;
+    }
+
+    .control-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.9rem;
+    }
+
+    .control-group input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .control-group .value {
+      font-size: 0.8rem;
+      color: #81d4fa;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+
+    button.primary {
+      background: #4fc3f7;
+      color: #01579b;
+    }
+
+    button.primary:hover {
+      background: #29b6f6;
+    }
+
+    button.secondary {
+      background: #81d4fa;
+      color: #01579b;
+    }
+
+    button.secondary:hover {
+      background: #4fc3f7;
+    }
+
+    #info {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+      font-size: 0.9rem;
+    }
+
+    .controls {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+
+    .toggle-btn {
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 10px 20px;
+      border: 2px solid #4fc3f7;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .toggle-btn:hover {
+      background: rgba(79, 195, 247, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  
+  <div id="ui">
+    <h1>porto Industrial 3D</h1>
+    
+    <div class="control-group">
+      <label for="time-slider">Horário do Dia</label>
+      <input type="range" id="time-slider" min="0" max="24" value="12" step="0.1">
+      <div class="value" id="time-value">12:00</div>
+    </div>
+
+    <div class="control-group">
+      <label for="speed-slider">Velocidade da Simulação</label>
+      <input type="range" id="speed-slider" min="0.1" max="5" value="1" step="0.1">
+      <div class="value" id="speed-value">1.0x</div>
+    </div>
+
+    <div class="control-group">
+      <label for="seed-input">Seed do Cenário</label>
+      <input type="number" id="seed-input" value="12345">
+      <div class="button-group">
+        <button class="primary" id="regenerate-btn">Gerar Novo</button>
+      </div>
+    </div>
+
+    <div class="button-group">
+      <button class="primary" id="pause-btn">Pausar</button>
+      <button class="secondary" id="reset-btn">Reiniciar</button>
+    </div>
+  </div>
+
+  <div id="info">
+    <div>Navio: Modelo procedural com containers</div>
+    <div>Guindaste:STS com ciclo de movimentação</div>
+    <div>Contêineres: Variação de cores e posições</div>
+    <div>Água: Animação procedural de ondas</div>
+    <div>Veículos: Movimentação automática</div>
+    <div style="margin-top: 10px; font-size: 0.8rem; color: #81d4fa;">
+      Use o mouse para rotacionar, zoom e pan
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="toggle-btn" id="fullscreen-btn">Fullscreen</button>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
