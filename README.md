@@ -2,16 +2,7 @@
 
 Uma simulação web 3D interativa de um porto industrial, construída inteiramente de forma procedural usando Three.js e TypeScript.
 
-## Visão Geral
-
-Este projeto demonstra a criação de ambientes 3D complexos usando apenas geometria procedural, sem modelos externos. O resultado é um porto industrial funcional com:
-
-- **Navio**: Modelo detalhado de porta-contêineres com estrutura metálica, superestrutura, cabine de comando, chaminé, radar e antenas
-- **Guindaste STS**: Gantry crane com ciclo completo de movimentação de carga (movimento, elevação, descente)
-- **Contêineres**: Diversas cores e posições geradas proceduralmente
-- **Água**: Superfície animada com ondas procedurais
-- **Veículos**: Caminhões em movimento de vaivém
-- **Iluminação**: Sistema dinâmico de dia/noite com sombras
+![Porto Industrial 3D - Simulação Procedural](./screenshots/porto-initial.png)
 
 > Prova de conceito (PoC) para avaliar modelagem procedural, renderização
 > em tempo real, animação de máquinas industriais, simulação logística,
@@ -56,7 +47,6 @@ linguagem.
 
 ---
 
-
 ## Tecnologias
 
 | Tecnologia | Finalidade |
@@ -97,6 +87,12 @@ npm install
 npm run dev
 ```
 
+Ou usando o script:
+
+```bash
+./start.sh
+```
+
 A aplicação estará disponível em `http://localhost:5173/`
 
 ### Produção
@@ -104,6 +100,12 @@ A aplicação estará disponível em `http://localhost:5173/`
 ```bash
 npm run build
 npm run preview
+```
+
+Para parar o servidor:
+
+```bash
+./stop.sh
 ```
 
 ## Funcionalidades
